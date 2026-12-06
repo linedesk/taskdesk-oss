@@ -37,12 +37,12 @@ The `desktop-v…` tags are not `v…` tags, so the update channels above never 
 **Code signing** with Azure Artifact Signing (Microsoft's signing service, about $10 a month, Basic tier). Once:
 
 1. Azure portal: a subscription, the resource provider `Microsoft.CodeSigning` registered, then an Artifact Signing
-   account (region West Europe, Basic).
+   account (Basic; a region that takes new accounts, e.g. North Europe: West Europe refused new ones in 2026).
 2. On the account, give yourself the role "Artifact Signing Identity Verifier", then Identity validation › New ›
    Public, Organization: the company's legal name and address exactly as in the register. Microsoft checks it (from a
    few hours to some days; the person may get a Face Check in Microsoft Authenticator).
 3. When the validation is Completed: Certificate profiles › Create › Public Trust, with that validation. Note the
-   account name, the profile name and the region's endpoint (`https://weu.codesigning.azure.net` for West Europe).
+   account name, the profile name and the region's endpoint (`https://neu.codesigning.azure.net` for North Europe, `https://weu.codesigning.azure.net` for West Europe).
 4. Microsoft Entra ID › App registrations › New (e.g. `taskdesk-desktop-release`), then its Certificates & secrets ›
    Federated credentials › GitHub Actions: organization and repository of this repo, entity type Environment,
    environment `desktop-release`. No client secret.
